@@ -17,7 +17,7 @@
 | :--- | :--- |
 | **Education** | B.S. Electrical Engineering, University of California, Riverside (Expected 2029) |
 | **GPA** | 3.87 / 4.00 |
-| **Leadership** | Projects Chair, IEEE UCR Branch (Incoming) |
+| **Leadership** | Projects Chair, IEEE UCR Branch |
 | **Research** | Undergraduate Research Assistant, RaMS Lab (Computer Vision & Deep Learning) |
 | **Engineering** | Electrical Engineering Intern, Highlander Racing (Formula SAE) |
 
