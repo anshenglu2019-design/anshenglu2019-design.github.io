@@ -155,13 +155,16 @@ footer .links { margin-top: 1rem; }
 
 @media (max-width: 960px) {
   .circuit { grid-template-columns: 1fr; row-gap: 0; }
-  .scope { order: -1; }
-  .wire, .lead { display: none; }
-  .scope figcaption { min-height: 0; padding-bottom: 16px; }
+  .scope, .wire, .lead { display: none; }
+  .part a[aria-current]:not(:hover) { color: var(--ink); font-weight: 400; }
   .board, .maze, .arm, .arm-more, .study { grid-template-columns: 1fr; }
   .bench-more { grid-template-columns: 1.6fr 1fr; }
   .bench-more > div { grid-column: 1 / -1; }
   .maze figure { max-width: 560px; order: 1; }
+}
+@media (max-width: 700px) {
+  .intro .links { display: grid; grid-template-columns: repeat(3, max-content); gap: 4px 14px; font-size: 1rem; }
+  .intro .links .resume { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 640px) {
   body { font-size: 1.0625rem; }
@@ -175,6 +178,9 @@ footer .links { margin-top: 1rem; }
   .runs { grid-template-columns: 1fr; }
   .runs figure:last-child { max-width: 240px; }
   .awards li, .facts > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .intro .links a:nth-child(2) { grid-column: 1 / -1; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -206,8 +212,8 @@ footer .links { margin-top: 1rem; }
   <section class="schematic" id="projects" aria-label="Projects">
     <div class="circuit wrap" id="circuit">
       <ol class="part">
-        <li><a href="#micromouse" aria-current="true" data-img="maze" data-alt="Maze simulator with a number in every cell" data-cap="My flood-fill solver running in a maze simulator. The robot is in progress.">Micromouse robot<span class="lead" aria-hidden="true"><span>1</span></span></a></li>
-        <li><a href="#mealworm" data-img="tray-detected" data-alt="Tray of mealworms with detected larvae outlined in green" data-cap="Mealworms found and measured by the computer vision pipeline I built.">Mealworm measurement<span class="lead" aria-hidden="true"><span>2</span></span></a></li>
+        <li><a href="#micromouse" data-img="maze" data-alt="Maze simulator with a number in every cell" data-cap="My flood-fill solver running in a maze simulator. The robot is in progress.">Micromouse robot<span class="lead" aria-hidden="true"><span>1</span></span></a></li>
+        <li><a href="#mealworm" aria-current="true" data-img="tray-detected" data-alt="Tray of mealworms with detected larvae outlined in green" data-cap="Mealworms found and measured by the computer vision pipeline I built.">Mealworm measurement<span class="lead" aria-hidden="true"><span>2</span></span></a></li>
         <li><a href="#racing" data-img="pcb" data-alt="Control PCB layout in Altium Designer" data-cap="A control PCB I laid out in Altium Designer for Highlander Racing.">Formula SAE control PCB<span class="lead" aria-hidden="true"><span>3</span></span></a></li>
         <li><a href="#heart" data-img="bench" data-alt="Right Heart Simulator on a lab bench, with clear chambers joined by tubing" data-cap="The Right Heart Simulator at UC Riverside. I worked on its circuits, wiring and enclosures.">Right Heart Simulator<span class="lead" aria-hidden="true"><span>4</span></span></a></li>
         <li><a href="#arm" data-img="arm-poster" data-alt="White robot arm on a rail next to a laptop" data-cap="The robot arm I set up at the German Aerospace Center (DLR).">DLR robot arm<span class="lead" aria-hidden="true"><span>5</span></span></a></li>
@@ -215,8 +221,8 @@ footer .links { margin-top: 1rem; }
         <li><a href="#baton" data-img="breadboard" data-alt="Breadboard with an ESP32, an MPU-6050 motion sensor and a red LED" data-cap="Breadboard for my patented traffic baton: an ESP32 reading a motion sensor every 10 ms.">Traffic baton (patent)<span class="lead" aria-hidden="true"><span>7</span></span></a></li>
       </ol>
       <figure class="scope" id="scope">
-        <img src="assets/web/maze.webp" width="1100" height="1020" alt="Maze simulator with a number in every cell">
-        <figcaption>My flood-fill solver running in a maze simulator. The robot is in progress.</figcaption>
+        <img src="assets/web/tray-detected.webp" width="1200" height="1125" alt="Tray of mealworms with detected larvae outlined in green">
+        <figcaption>Mealworms found and measured by the computer vision pipeline I built.</figcaption>
       </figure>
       <svg class="wire" aria-hidden="true"><path/><circle r="6"/></svg>
     </div>
