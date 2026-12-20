@@ -16,8 +16,8 @@
 | Category | Details |
 | :--- | :--- |
 | **Education** | B.S. Electrical Engineering, University of California, Riverside (Expected 2029) |
-| **GPA** | 3.87 / 4.00 |
-| **Leadership** | Projects Chair, IEEE UCR Branch |
+| **GPA** | 3.90 / 4.00 |
+| **Leadership** | Project Chair, IEEE UCR Student Branch |
 | **Research** | Undergraduate Research Assistant, RaMS Lab (Computer Vision & Deep Learning) |
 | **Engineering** | Electrical Engineering Intern, Highlander Racing (Formula SAE) |
 
@@ -50,14 +50,14 @@
 <br>
 
 ### 2. FSAE Electrical Intern | Electrical Subsystem | Highlander Racing, UCR
-*Apr. 2026 - Present*
+*Apr. 2026 - Sep. 2026*
 *   **Problem:** Bridging theoretical circuit design with physical manufacturing constraints.
-*   **Approach:** Designed and routed control circuits for sensor integration using **Altium Designer** with a focus on trace routing and component footprint mapping.
+*   **Approach:** Designed and routed control PCBs for sensor integration using **Altium Designer** with a focus on trace routing and component footprint mapping.
 *   **Insight:** Effective hardware design requires balancing logical circuit requirements with physical manufacturability, noise rejection, and board geometry.
 
 <p align="center">
   <img src="assets/pcb_layout.png" width="500" alt="PCB Layout">
-  <br><em>Figure 3: Initial automated control circuit layout and trace routing in Altium Designer.</em>
+  <br><em>Figure 3: Initial control PCB layout and trace routing in Altium Designer.</em>
 </p>
 
 <br>
@@ -109,7 +109,7 @@
 ---
 
 ##  Patent
-**Certified Invention Patent Holder (Patent No. 1894025)**
+**Certified Invention Patent Holder (Patent No. I894025)**
 
 *June 2024 - Aug. 2025* | [View Official Patent Certificate](assets/full_patent_certificate.pdf)
 *   **Authority:** Granted by the **Taiwan Intellectual Property Office (TIPO)** as a formal **Invention Patent** on Aug. 11, 2025.
@@ -125,12 +125,12 @@
       <em>Figure 6: System Interconnect: I2C interface schematic between the ESP32 and MPU6050.</em>
     </td>
     <td width="33%" align="center">
-      <img src="assets/Hardware_Architecture.png" alt="Breadboard Prototype">
+      <img src="assets/Hardware_Architecture.png" alt="Baton taken apart: LED light, ESP32 and MPU6050 board, battery, handle">
       <br>
       <em>Figure 7: Populated physical PCB and directional signaling layout.</em>
     </td>
     <td width="33%" align="center">
-      <img src="assets/baton_prototype.png" alt="Physical Prototype PCB Assembly">
+      <img src="assets/baton_prototype.png" alt="Breadboard prototype with ESP32 and MPU6050">
       <br>
       <em>Figure 8: Breadboard prototype showcasing ESP32 and MPU6050 signal validation.</em>
     </td>

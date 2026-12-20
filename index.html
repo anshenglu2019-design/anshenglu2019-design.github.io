@@ -1,1362 +1,558 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An-Sheng (Anson) Lu — Electrical Engineering undergraduate portfolio.">
-  <title>An-Sheng (Anson) Lu | Engineering Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    /* CSS Variables & Light/Dark Theme Support */
-    :root {
-      --bg: #020308;
-      --bg2: #04050b;
-      --surface: #080b14;
-      --surface-2: #05070d;
-      --text: #f4f7fc;
-      --muted: #7c8aa3;
-      --line: #141c2c;
-      --blue: #5aa3ff;
-      --cyan: #2dd9f4;
-      --accent: #3b82f6;
-      --accent-dark: #9cc8ff;
-      --accent-soft: #0c1f3d;
-      --dark: #000103;
-      --shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
-      --shadow2: 0 18px 48px rgba(0, 0, 0, 0.42);
-      --glow: 0 0 0 1px rgba(90,163,255,.16), 0 0 32px rgba(45,217,244,.10);
-      --radius: 18px;
-      --max: 1180px;
-      --font-display: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
-    /* body {
-      margin: 0;
-      background: radial-gradient(circle at 8% 2%, rgba(37,99,235,.13), transparent 26%), radial-gradient(circle at 92% 6%, rgba(6,182,212,.08), transparent 24%), var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      line-height: 1.65;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    body:before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .045;
-      background-image: linear-gradient(rgba(122,150,190,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(122,150,190,.5) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 0%, #000, transparent 72%);
-    } */
-
-    body {
-      margin: 0;
-      background: radial-gradient(circle at 8% 2%, rgba(37,99,235,.13), transparent 26%), radial-gradient(circle at 92% 6%, rgba(6,182,212,.08), transparent 24%), var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      line-height: 1.65;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    
-    body:before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .045;
-      background-image: linear-gradient(rgba(122,150,190,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(122,150,190,.5) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 0%, #000, transparent 72%);
-    }
-
-    /* Circuit-trace signature: a via-dot + trace rail running down the left edge of numbered sections */
-    .section-number {
-      position: relative;
-    }
-    .section-number::after {
-      content: "";
-      position: absolute;
-      left: -1px;
-      top: -13px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px 2px rgba(45,217,244,.55);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-      border-radius: 8px;
-    }
-
-    .container {
-      width: min(calc(100% - 40px), var(--max));
-      margin: 0 auto;
-    }
-
-    /* Animations */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-up, .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.7s, transform 0.7s;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* Navigation */
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      height: 70px;
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
-      transition: background-color 0.3s ease;
-    }
-
-    nav {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--font-display);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      font-size: 1.1rem;
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      box-shadow: 0 0 18px rgba(45,217,244,.35);
-      font-family: var(--font-mono);
-      font-size: .66rem;
-      font-weight: 700;
-    }
-
-    .brand span { color: var(--blue); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .nav-links a:hover { color: var(--blue); }
-
-    .nav-resume {
-      padding: 8px 13px;
-      border-radius: 9px;
-      background: var(--text);
-      color: var(--bg) !important;
-      font-weight: 700;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    
-    .nav-resume:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .theme-toggle {
-      width: 35px;
-      height: 35px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-    }
-
-    /* Hero */
-    .hero {
-      min-height: calc(100vh - 70px);
-      display: flex;
-      align-items: center;
-      padding: 80px 0;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.03fr 0.97fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .eyebrow, .section-number {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow::before, .section-number::before {
-      content: "";
-      width: 27px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-      border-radius: 99px;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(3.7rem, 7vw, 6.8rem);
-      line-height: 0.91;
-      letter-spacing: -0.04em;
-      margin: 16px 0 0;
-    }
-
-    .hero h1 span {
-      color: var(--blue);
-      text-shadow: 0 0 46px rgba(90,163,255,.45);
-    }
-
-    .hero-subtitle {
-      margin: 24px 0 0;
-      font-size: 1.17rem;
-      color: var(--muted);
-      max-width: 680px;
-    }
-
-    .hero-description {
-      margin: 14px 0 0;
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 29px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-weight: 750;
-      font-size: 0.82rem;
-      transition: all .2s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow2), var(--glow);
-      border-color: var(--blue);
-    }
-
-    .button.primary {
-      background: linear-gradient(135deg, var(--blue), #1d4ed8);
-      color: white;
-      border-color: var(--blue);
-      box-shadow: 0 0 26px rgba(90,163,255,.28);
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 23px;
-    }
-
-    .meta-pill {
-      padding: 5px 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: .66rem;
-      font-weight: 500;
-      background: var(--surface);
-    }
-
-    .hero-visual {
-      position: relative;
-      height: 500px;
-    }
-
-    .hero-main {
-      position: absolute;
-      inset: 35px 35px 25px 20px;
-      overflow: hidden;
-      border-radius: 25px;
-      transform: rotate(-1.2deg);
-      background: var(--dark);
-      border: 1px solid rgba(90,163,255,.18);
-      box-shadow: var(--shadow), 0 0 60px rgba(45,217,244,.10);
-    }
-
-    .hero-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .92;
-      border-radius: 0;
-    }
-
-    .hero-main::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 35%, rgba(2,6,23,.82)), linear-gradient(135deg, rgba(37,99,235,.15), transparent 55%);
-    }
-
-    .hero-label {
-      position: absolute;
-      z-index: 2;
-      left: 23px;
-      bottom: 22px;
-      color: #fff;
-    }
-
-    .hero-label small {
-      display: block;
-      color: #7dd3fc;
-      font-family: var(--font-mono);
-      font-size: .62rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .hero-label strong { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
-
-    .float {
-      position: absolute;
-      z-index: 3;
-      width: 155px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      box-shadow: var(--shadow2);
-      backdrop-filter: blur(15px);
-    }
-
-    .float { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-    .float.top { top: 0; right: 0; }
-    .float.bottom { left: 0; bottom: 0; width: 175px; }
-    .float img { width: 100%; height: 95px; object-fit: cover; border-radius: 9px; }
-    .float strong { display: block; margin-top: 8px; font-size: .72rem; }
-    .float span { color: var(--muted); font-family: var(--font-mono); font-size: .6rem; }
-    .float:hover { transform: translateY(-3px); border-color: rgba(45,217,244,.4); box-shadow: var(--shadow2), var(--glow); }
-
-    /* Stats Bar */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: var(--radius);
-      margin-bottom: 20px;
-    }
-
-    .stat {
-      padding: 25px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .stat:last-child { border-right: 0; }
-    .stat strong {
-      font-family: var(--font-display); font-weight: 600;
-      font-size: 1.9rem; letter-spacing: -0.03em; color: var(--blue);
-      text-shadow: 0 0 30px rgba(90,163,255,.28);
-    }
-    .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: .7rem; line-height: 1.35; }
-
-    /* Sections */
-    section { padding: 108px 0; }
-    .surface-section { background: linear-gradient(180deg,#080f1d,#070d18); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-bottom: 38px;
-    }
-
-    h2.section-title {
-      font-family: var(--font-display);
-      font-weight: 600;
-      margin: 7px 0 0;
-      font-size: clamp(2.2rem, 4vw, 3.4rem);
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-
-    .section-intro {
-      max-width: 510px;
-      color: var(--muted);
-      margin: 0;
-      font-size: .88rem;
-    }
-
-    /* Overview */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 18px;
-    }
-
-    .overview-card, .skill-card, .study-card, .award {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow2);
-      padding: 28px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    
-    .overview-card:hover, .skill-card:hover, .study-card:hover, .award:hover {
-      transform: translateY(-3px);
-      border-color: rgba(90,163,255,.35);
-      box-shadow: var(--shadow), var(--glow);
-    }
-
-    .overview-table { width: 100%; border-collapse: collapse; }
-    .overview-table tr + tr { border-top: 1px solid var(--line); }
-    .overview-table td { padding: 15px 0; vertical-align: top; font-size: .84rem; }
-    .overview-table td:first-child { width: 29%; color: var(--muted); font-weight: 750; }
-
-    .quick-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .quick-stats .stat {
-      padding: 20px;
-      background: var(--dark);
-      color: white;
-      border-radius: 17px;
-      border: 0;
-    }
-    .quick-stats .stat strong { color: #60a5fa; font-size: 1.9rem; }
-    .quick-stats .stat span { color: #cbd5e1; font-size: .7rem; }
-
-    /* Project cards */
-    .project-list {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-
-    .project-card {
-      grid-column: span 7;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow2);
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .project-card:nth-child(2) { grid-column: span 5; }
-    .project-card:nth-child(3),
-    .project-card:nth-child(4) { grid-column: span 12; }
-    
-    .project-card:hover { transform: translateY(-4px); border-color: rgba(90,163,255,.32); box-shadow: var(--shadow), var(--glow); }
-
-    .project-content { padding: 29px; }
-    .project-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
-    
-    .project-index {
-      display: inline-block;
-      padding: 4px 8px;
-      background: var(--accent-soft);
-      color: var(--cyan);
-      border: 1px solid rgba(45,217,244,.25);
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: .62rem;
-      letter-spacing: .1em;
-      margin-bottom: 8px;
-    }
-
-    .project-card h3 { margin: 10px 0 5px; font-size: 1.42rem; line-height: 1.15; letter-spacing: -.035em; }
-    .project-role, .date { color: var(--muted); font-size: .75rem; font-weight: 500; }
-
-    .project-details { margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .detail { padding: 15px; background: var(--surface-2); border-radius: 12px; border: 1px solid var(--line); }
-    .detail strong {
-      display: block; margin-bottom: 5px; color: var(--text);
-      font-size: .67rem; text-transform: uppercase; letter-spacing: .08em;
-    }
-    .detail p { margin: 0; font-size: .73rem; color: var(--muted); line-height: 1.5; }
-
-    .project-link {
-      display: inline-flex; margin-top: 18px; color: var(--blue);
-      font-weight: 800; font-size: .76rem; align-items: center; gap: 6px;
-    }
-    .project-link:hover { color: var(--accent-dark); }
-
-    /* Galleries */
-    .gallery { display: grid; gap: 3px; background: var(--line); }
-    .gallery.two { grid-template-columns: 1fr 1fr; }
-    .gallery.three { grid-template-columns: repeat(3, 1fr); }
-
-    /* .media { background:#050a13; overflow:hidden; position:relative; margin:0;} */
-    .media { background: var(--surface); overflow:hidden; position:relative; margin:0;}
-    .media img { width: 100%; height: 285px; object-fit: cover; transition: transform .5s ease; border-radius: 0; }
-    /* .gallery.three .media img { height: 230px; object-fit: contain; background: #050a13;} */
-    .gallery.three .media img { height: 230px; object-fit: contain; background: var(--surface);}
-    .media:hover img { transform: scale(1.04); }
-
-    .media figcaption {
-      padding: 11px 15px; background: var(--surface); color: var(--muted);
-      font-size: .67rem; line-height: 1.4; border-top: 1px solid var(--line);
-    }
-
-    .video-link { display: block; position: relative; }
-    .video-link::after {
-      content: "▶"; position: absolute; left: 50%; top: 50%;
-      transform: translate(-50%, -50%); width: 54px; height: 54px;
-      border-radius: 50%; display: grid; place-items: center;
-      background: rgba(2,6,23,.82); color: white; font-size: 1rem;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .video-link:hover::after { background: var(--blue); }
-
-    /* Patent */
-    .patent-card {
-      background: radial-gradient(circle at 85% 15%, rgba(34,211,238,.16), transparent 32%), radial-gradient(circle at 5% 95%, rgba(59,130,246,.10), transparent 30%), var(--dark);
-      color: white; border-radius: 23px; padding: 35px;
-      border: 1px solid rgba(45,217,244,.14);
-      box-shadow: var(--shadow); position: relative; overflow: hidden;
-    }
-    .patent-card .section-number { color: #93c5fd; }
-    .patent-card h3 { font-family: var(--font-display); font-weight: 600; margin: 8px 0 4px; font-size: 2rem; letter-spacing: -.02em; }
-    .patent-date { color: #94a3b8; font-size: .76rem; }
-
-    .patent-grid { margin-top: 27px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .patent-point {
-      padding: 17px; background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.1); border-radius: 13px;
-    }
-    .patent-point strong {
-      display: block; color: #7dd3fc; font-family: var(--font-mono); font-weight: 600; font-size: .65rem; text-transform: uppercase;
-      letter-spacing: .1em; margin-bottom: 6px;
-    }
-    .patent-point p { margin: 0; color: #d4dce8; font-size: .7rem; }
-    .patent-link { display: inline-flex; margin-top: 21px; color: #7dd3fc; font-size: .76rem; font-weight: 800; }
-    .patent-link:hover { color: white; }
-
-    /* Patent figures — static 3-column layout */
-    .patent-gallery {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        width: 100%;
-    }
-    
-    .patent-figure {
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
-    }
-    
-    .patent-figure img {
-        display: block;
-        width: 100%;
-        height: 290px;
-        object-fit: contain;
-    }
-    
-    .patent-figure figcaption {
-        padding: 14px 18px 16px;
-        line-height: 1.45;
-    }
-    
-    .patent-figure figcaption strong {
-        display: block;
-        margin-bottom: 4px;
-    }
-    
-    .patent-figure figcaption span {
-        display: block;
-    }
-    
-    /* Mobile */
-    @media (max-width: 800px) {
-        .patent-gallery {
-            grid-template-columns: 1fr;
-        }
-    
-        .patent-figure img {
-            height: auto;
-        }
-    }
-
-    /* Experience / awards */
-    .timeline { border-top: 1px solid var(--line); display: grid; gap: 0; }
-    .timeline-item {
-      display: grid; grid-template-columns: 165px 1fr; gap: 28px;
-      padding: 27px 0; border-bottom: 1px solid var(--line);
-    }
-    .timeline-item:last-child { border-bottom: 0; }
-    
-    .timeline-date { color: var(--blue); font-family: var(--font-mono); font-weight: 500; font-size: .7rem; }
-    .timeline h3 { margin: 0; font-size: 1rem; }
-    .timeline p { margin: 7px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.6; }
-
-    .award-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .award { padding: 23px; }
-    .award h3 { margin: 11px 0 8px; font-size: 1rem; }
-    .award p { margin: 6px 0; color: var(--muted); font-size: .72rem; }
-    .award-result { color: var(--cyan) !important; font-family: var(--font-mono); font-weight: 600; margin-top: 12px !important; }
-
-    /* Studies */
-    .study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .study-card { overflow: hidden; padding-bottom: 2px; }
-    .study-card h3, .study-card p, .study-card .study-date, .study-card .report-link {
-      margin-left: 24px; margin-right: 24px;
-    }
-    .study-card h3 { margin-top: 7px; margin-bottom: 0; font-size: 1.18rem; }
-    .study-date { color: var(--blue); font-family: var(--font-mono); font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-top: 20px; display: inline-block;}
-    .study-card p { color: var(--muted); font-size: .74rem; margin-top: 6px; }
-    .study-card img {
-      width: 100%; height: 230px; object-fit: contain; background: var(--surface);
-      border-radius: 0; margin-top: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    }
-    .report-link {
-      display: inline-flex; margin: 12px 24px 20px; color: var(--blue);
-      font-weight: 800; font-size: .74rem;
-    }
-
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-    .skill-card h3 { margin: 0 0 14px; font-size: .86rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tag {
-      padding: 6px 8px; border-radius: 7px; background: var(--bg2);
-      border: 1px solid var(--line); font-size: .67rem; font-weight: 500;
-      color: var(--muted); font-family: var(--font-mono);
-      transition: border-color .2s ease, color .2s ease;
-    }
-    .tag:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    /* Footer */
-    footer { background: var(--dark); color: white; padding: 72px 0 25px; }
-    .footer-grid { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
-    .footer-grid h2 { font-family: var(--font-display); font-weight: 600; margin: 0; font-size: 2.6rem; letter-spacing: -.03em; line-height: 1; }
-    .footer-grid p { margin: 6px 0 0; color: #9aa8bd; font-size: .8rem; }
-    
-    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .footer-links a {
-      padding: 9px 12px; border: 1px solid rgba(255,255,255,.13);
-      border-radius: 8px; color: #e7edf7; font-size: .72rem; font-weight: 500;
-    }
-    .footer-links a:hover { border-color: var(--blue); color: #60a5fa; background: rgba(255,255,255,.05); }
-    
-    .copyright {
-      margin-top: 35px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.09);
-      color: #66758d; font-size: .65rem;
-    }
-
-    /* Media Queries */
-    @media (max-width: 900px) {
-      .nav-links a:not(.nav-resume) { display: none; }
-      .hero { padding: 65px 0; }
-      .hero-grid, .overview-grid, .study-grid, .skills-grid { grid-template-columns: 1fr; }
-      .hero-visual { height: 430px; }
-      .project-card, .project-card:nth-child(2), .project-card:nth-child(3) { grid-column: span 12; }
-      .project-details, .patent-grid { grid-template-columns: 1fr; }
-      .award-grid { grid-template-columns: 1fr 1fr; }
-      .timeline-item { grid-template-columns: 1fr; gap: 5px; }
-      .section-heading { display: block; }
-      .section-intro { margin-top: 12px; }
-      .stats { grid-template-columns: 1fr 1fr; }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    }
-
-    @media (max-width: 600px) {
-      .container { width: min(calc(100% - 28px), var(--max)); }
-      section { padding: 68px 0; }
-      h1 { font-size: 3.6rem; }
-      .hero-visual { height: 350px; }
-      .hero-main { inset: 25px 15px 25px 0; }
-      .float.top { width: 125px; }
-      .float.bottom { width: 145px; }
-      .gallery.two, .gallery.three { grid-template-columns: 1fr; }
-      .award-grid { grid-template-columns: 1fr; }
-      .quick-stats { grid-template-columns: 1fr 1fr; }
-      .footer-grid { display: block; }
-      .footer-links { margin-top: 20px; }
-      .project-top { display: block; }
-      .date { margin-top: 6px; }
-      .project-details { grid-template-columns: 1fr; }
-    }
-  
-[data-theme="light"]{--bg:#f5f7fb;--bg2:#edf2f7;--surface:#fff;--surface-2:#f8fafc;--text:#0f172a;--muted:#64748b;--line:#dbe3ec;--blue:#2563eb;--cyan:#06b6d4;--accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#eaf1ff;--dark:#06101f;--shadow:0 25px 70px rgba(15,23,42,.10);--shadow2:0 10px 30px rgba(15,23,42,.07)}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An-Sheng (Anson) Lu, electrical engineering student at UC Riverside</title>
+<meta name="description" content="Circuit boards, firmware and computer vision projects by An-Sheng (Anson) Lu, an electrical engineering student at UC Riverside looking for a Summer 2027 internship.">
+<meta property="og:title" content="An-Sheng (Anson) Lu, electrical engineering student at UC Riverside">
+<meta property="og:description" content="Circuit boards, firmware and computer vision projects by An-Sheng (Anson) Lu, an electrical engineering student at UC Riverside looking for a Summer 2027 internship.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anshenglu2019-design-github-io.vercel.app/">
+<meta property="og:image" content="https://anshenglu2019-design-github-io.vercel.app/assets/web/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/web/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/web/apple-touch-icon.png">
+<meta name="theme-color" content="#17181A">
+<link rel="preload" href="assets/web/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/web/archivo.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --sheet: #17181A;
+  --grid: #26282B;
+  --ink: #EDEDE8;
+  --soft: #A8ABB0;
+  --pin: #F2DF4E;
+  --part: #000;
+  --gap: clamp(20px, 2.6vw, 32px);
+  --between: clamp(88px, 11vw, 148px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+img, video { display: block; width: 100%; height: auto; }
+video { background: #000; }
+.clip { position: relative; }
+.clip button {
+  position: absolute; left: 14px; bottom: 14px; padding: 9px 16px; border: 0; cursor: pointer;
+  background: var(--pin); color: #000; font: inherit; font-size: 1rem; font-weight: 600;
+}
+.clip button:hover { background: var(--ink); }
+.clip button:focus-visible { outline-color: #fff; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+p { max-width: 66ch; text-wrap: pretty; }
+p + p { margin-top: 1em; }
+
+a { color: var(--pin); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--pin); outline-offset: 3px; }
+
+.wrap { width: min(1160px, 100% - 2 * clamp(20px, 5vw, 48px)); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; padding: 8px 14px; background: var(--sheet); z-index: 5; }
+.skip:focus { left: 12px; }
+
+/* Type */
+h1 { font-size: clamp(2.3rem, 6.2vw, 4.5rem); line-height: 1.02; font-weight: 600; font-stretch: 125%; letter-spacing: -.025em; }
+h2 { font-size: clamp(1.7rem, 3.3vw, 2.5rem); line-height: 1.14; font-weight: 600; letter-spacing: -.015em; max-width: 24ch; text-wrap: balance; }
+h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 600; }
+.where { color: var(--soft); margin-top: .6rem; }
+figcaption { margin-top: .6rem; font-size: 1rem; line-height: 1.45; font-stretch: 88%; color: var(--soft); max-width: 70ch; }
+
+/* Top of page */
+.top { display: flex; flex-wrap: wrap; gap: 4px 28px; justify-content: flex-end; padding-block: 20px; }
+.top a { color: var(--ink); text-decoration: none; padding-block: 6px; }
+.top a:hover { text-decoration: underline; }
+.intro { padding-top: clamp(12px, 1.5vw, 20px); }
+.intro > p { margin-top: 1.1rem; font-size: clamp(1.1rem, 1.7vw, 1.25rem); line-height: 1.5; max-width: 72ch; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-top: 1.2rem; }
+.links a { padding-block: 6px; }
+.links .resume { background: var(--pin); color: #000; text-decoration: none; padding: 10px 20px; font-weight: 600; }
+.links .resume:hover { background: var(--ink); }
+
+/* The schematic: each project is a pin, wired to its photo */
+.schematic {
+  margin-top: clamp(24px, 2.6vw, 32px);
+  padding-block: clamp(24px, 2.8vw, 36px);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 50% 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 24px 24px;
+}
+.circuit { position: relative; display: grid; grid-template-columns: 330px minmax(0, 1fr); column-gap: 132px; align-items: center; }
+.part { list-style: none; background: var(--part); border: 2px solid var(--pin); padding-block: 16px; }
+.part a {
+  position: relative; display: flex; align-items: center; min-height: 56px; padding: 6px 18px;
+  color: var(--ink); text-decoration: none; font-stretch: 84%; font-size: 1.2rem; line-height: 1.2;
+}
+.part a:hover, .part a[aria-current] { color: var(--pin); font-weight: 600; }
+.part a:focus-visible { outline-offset: -4px; }
+.lead { position: absolute; left: 100%; top: 50%; width: 46px; height: 2px; background: var(--soft); font-size: .95rem; font-weight: 400; color: var(--soft); }
+.lead span { position: absolute; left: 12px; bottom: 3px; line-height: 1; }
+.wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wire path { fill: none; stroke: var(--pin); stroke-width: 3; }
+.wire circle { fill: var(--pin); }
+.scope img { aspect-ratio: 4 / 3; object-fit: cover; }
+.scope img[src*="maze"] { object-fit: contain; background: #000; }
+.scope figcaption { background: var(--sheet); margin: 0; padding: 12px 0 10px 14px; min-height: 3.2em; color: var(--ink); max-width: none; }
+
+/* Projects: shared frame only, every layout below is its own */
+.project, .more { padding-top: var(--between); }
+.project > .wrap > header { margin-bottom: clamp(24px, 3vw, 40px); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+
+.baton-text { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: clamp(32px, 7vw, 96px); margin-block: clamp(28px, 4vw, 48px); align-items: start; }
+.parts-strip { margin-bottom: var(--gap); }
+.baton-build { display: grid; grid-template-columns: 1.703fr 1.049fr; gap: var(--gap); align-items: start; }
+
+.tray-text { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 52px); align-items: start; }
+.board dl { margin-top: 1.4rem; }
+.board dt { font-weight: 600; }
+.board dd { margin-bottom: .8rem; }
+
+.bench-more { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .64fr); gap: clamp(24px, 3vw, 40px); margin-top: clamp(28px, 4vw, 44px); align-items: start; }
+.bench img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; }
+
+.maze { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.maze ul { margin: .4rem 0 1.3rem 1.1em; }
+.maze h3 { margin-top: 1.5rem; }
+.maze header { margin-bottom: 1.4rem; }
+
+.arm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(28px, 4vw, 52px); align-items: start; }
+.arm h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); }
+.arm header { margin-bottom: 1.4rem; }
+.arm-more { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 52px); margin-top: clamp(32px, 4vw, 52px); align-items: start; }
+
+/* Everything after the projects */
+.runs { display: grid; grid-template-columns: minmax(0, 1.789fr) minmax(0, .543fr); gap: var(--gap); align-items: start; margin-top: clamp(24px, 3vw, 40px); }
+.runs figure > a { display: block; }
+.awards { list-style: none; margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 1.5rem; }
+.awards li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 4px var(--gap); }
+.awards time { color: var(--soft); }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); margin-top: clamp(32px, 4vw, 52px); align-items: start; }
+.study h3 { font-size: 1.4rem; margin-bottom: .6rem; }
+.study img { mix-blend-mode: lighten; }
+.facts { margin-top: 2rem; display: grid; gap: 1.5rem; }
+.facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 4px var(--gap); }
+.facts dt { color: var(--soft); }
+.facts dd { max-width: 66ch; }
+footer { margin-top: var(--between); padding-block: 40px 56px; background: #000; }
+footer .links { margin-top: 1rem; }
+
+@media (max-width: 960px) {
+  .circuit { grid-template-columns: 1fr; row-gap: 0; }
+  .scope { order: -1; }
+  .wire, .lead { display: none; }
+  .scope figcaption { min-height: 0; padding-bottom: 16px; }
+  .board, .maze, .arm, .arm-more, .study { grid-template-columns: 1fr; }
+  .bench-more { grid-template-columns: 1.6fr 1fr; }
+  .bench-more > div { grid-column: 1 / -1; }
+  .maze figure { max-width: 560px; order: 1; }
+}
+@media (max-width: 640px) {
+  body { font-size: 1.0625rem; }
+  .top { justify-content: flex-start; gap: 4px 22px; }
+  .two, .tray-text, .baton-text, .baton-build { grid-template-columns: 1fr; }
+  .baton-text figure { max-width: 190px; }
+  .baton-build figure:last-child { max-width: 320px; }
+  .bench img { aspect-ratio: 4 / 3; }
+  .wide-clip video { aspect-ratio: 2 / 1; object-fit: cover; object-position: 0 50%; }
+  .wide-clip video[controls] { object-fit: contain; }
+  .runs { grid-template-columns: 1fr; }
+  .runs figure:last-child { max-width: 240px; }
+  .awards li, .facts > div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 </style>
 </head>
-
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
-  <div class="nav-wrap">
-    <div class="container">
-      <nav aria-label="Main Navigation">
-        <a class="brand" href="#top" aria-label="Back to Top"><span class="brand-mark">AL</span> AN-SHENG <span>LU</span></a>
-        <div class="nav-links">
-          <a href="#projects">Projects</a>
-          <a href="#patent">Patent</a>
-          <a href="#experience">Experience</a>
-          <a href="#awards">Awards</a>
-          <a href="#studies">Studies</a>
-          <a class="nav-resume" href="assets/An-Sheng%20Lu%20-%20Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
-        </div>
-      </nav>
+<nav class="top wrap" aria-label="Page sections">
+  <a href="#projects">Projects</a>
+  <a href="#awards">Awards</a>
+  <a href="#studies">Studies</a>
+  <a href="#background">Background</a>
+</nav>
+
+<main>
+  <div class="intro wrap">
+    <h1>An-Sheng (Anson) Lu</h1>
+    <p>I’m an electrical engineering student at UC Riverside. I design circuit boards, write firmware, and build computer vision tools. I’m looking for a Summer 2027 internship in embedded systems, hardware and PCB design, or computer vision.</p>
+    <div class="links">
+      <a class="resume" href="assets/An-Sheng%20Lu%20-%20Resume.pdf">Resume (PDF)</a>
+      <a href="mailto:anshenglu2019@gmail.com">anshenglu2019@gmail.com</a>
+      <a href="https://linkedin.com/in/an-sheng-lu-2289462b5">LinkedIn</a>
+      <a href="https://github.com/anshenglu2019-design">GitHub</a>
     </div>
   </div>
 
-  <main id="top">
+  <section class="schematic" id="projects" aria-label="Projects">
+    <div class="circuit wrap" id="circuit">
+      <ol class="part">
+        <li><a href="#micromouse" aria-current="true" data-img="maze" data-alt="Maze simulator with a number in every cell" data-cap="My flood-fill solver running in a maze simulator. The robot is in progress.">Micromouse robot<span class="lead" aria-hidden="true"><span>1</span></span></a></li>
+        <li><a href="#mealworm" data-img="tray-detected" data-alt="Tray of mealworms with detected larvae outlined in green" data-cap="Mealworms found and measured by the computer vision pipeline I built.">Mealworm measurement<span class="lead" aria-hidden="true"><span>2</span></span></a></li>
+        <li><a href="#racing" data-img="pcb" data-alt="Control PCB layout in Altium Designer" data-cap="A control PCB I laid out in Altium Designer for Highlander Racing.">Formula SAE control PCB<span class="lead" aria-hidden="true"><span>3</span></span></a></li>
+        <li><a href="#heart" data-img="bench" data-alt="Right Heart Simulator on a lab bench, with clear chambers joined by tubing" data-cap="The Right Heart Simulator at UC Riverside. I worked on its circuits, wiring and enclosures.">Right Heart Simulator<span class="lead" aria-hidden="true"><span>4</span></span></a></li>
+        <li><a href="#arm" data-img="arm-poster" data-alt="White robot arm on a rail next to a laptop" data-cap="The robot arm I set up at the German Aerospace Center (DLR).">DLR robot arm<span class="lead" aria-hidden="true"><span>5</span></span></a></li>
+        <li><a href="#robotics" data-img="robot-sorting" data-alt="Small wheeled robot driving a taped course toward colored zones" data-cap="My color-sorting robot on its first-place run, December 2023.">Robotics club (NYUST)<span class="lead" aria-hidden="true"><span>6</span></span></a></li>
+        <li><a href="#baton" data-img="breadboard" data-alt="Breadboard with an ESP32, an MPU-6050 motion sensor and a red LED" data-cap="Breadboard for my patented traffic baton: an ESP32 reading a motion sensor every 10 ms.">Traffic baton (patent)<span class="lead" aria-hidden="true"><span>7</span></span></a></li>
+      </ol>
+      <figure class="scope" id="scope">
+        <img src="assets/web/maze.webp" width="1100" height="1020" alt="Maze simulator with a number in every cell">
+        <figcaption>My flood-fill solver running in a maze simulator. The robot is in progress.</figcaption>
+      </figure>
+      <svg class="wire" aria-hidden="true"><path/><circle r="6"/></svg>
+    </div>
+  </section>
 
-    <!-- HERO -->
-    <header class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">Electrical Engineering · UC Riverside</div>
-          <h1>An-Sheng <span> (Anson)</span> Lu</h1>
-          <p class="hero-subtitle">
-            I'm <strong>An-Sheng (Anson) Lu</strong>, an Electrical Engineering undergraduate working across <strong>robotics, embedded systems, computer vision, and hardware.</strong>
-          </p>
-          <p class="hero-description">
-            I enjoy connecting software, electronics, mechanical design, and intelligent algorithms to build physical systems.
-          </p>
-
-          <div class="hero-actions">
-            <a class="button primary" href="#projects">Explore My Work ↓</a>
-            <a class="button" href="assets/An-Sheng%20Lu%20-%20Resume.pdf" target="_blank" rel="noopener">View Resume ↗</a>
-            <a class="button" href="mailto:anshenglu2019@gmail.com">Contact Me</a>
-          </div>
-
-          <div class="hero-meta">
-            <span class="meta-pill">C / C++</span>
-            <span class="meta-pill">Python</span>
-            <span class="meta-pill">PyTorch</span>
-            <span class="meta-pill">Altium</span>
-            <span class="meta-pill">ROS</span>
-            <span class="meta-pill">MATLAB</span>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal">
-          <div class="hero-main">
-            <img src="assets/robotic_arm_thumbnail.png" alt="Robotic arm project">
-            <div class="hero-label">
-              <small>Featured Engineering</small>
-              <strong>Robotics · Control · Embedded Systems</strong>
-            </div>
-          </div>
-          <a class="float top" href="#projects">
-            <img src="assets/inference_result.jpg" alt="Computer vision inference">
-            <strong>Computer Vision</strong>
-            <span>AISFormer + measurement</span>
-          </a>
-          <a class="float bottom" href="#patent">
-            <img src="assets/baton_prototype.png" alt="Patent prototype">
-            <strong>Granted Patent</strong>
-            <span>ESP32 + MPU6050</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- STATS -->
-    <div class="container reveal">
-      <div class="stats">
-        <div class="stat"><strong>3.87</strong><span>GPA / 4.00</span></div>
-        <div class="stat"><strong>1</strong><span>Granted invention patent</span></div>
-        <div class="stat"><strong>2×</strong><span>1st-place robotics wins</span></div>
-        <div class="stat"><strong>5+</strong><span>Engineering disciplines explored</span></div>
+  <article class="project" id="micromouse">
+    <div class="wrap maze">
+      <figure>
+        <img src="assets/web/maze.webp" width="1100" height="1020" loading="lazy" alt="Simulated 16 by 16 maze with red walls, a number in every cell, and the mouse near the center">
+        <figcaption>My flood-fill solver running in a maze simulator. The blue marker near the center is the mouse.</figcaption>
+      </figure>
+      <div>
+        <header>
+          <h2>A maze-solving Micromouse robot, in progress</h2>
+          <p class="where">Project Chair, IEEE UCR Student Branch, September 2026 to present</p>
+        </header>
+        <p>I lead the branch’s Micromouse project, a small robot that has to find its way through a maze on its own.</p>
+        <h3>Done so far</h3>
+        <ul>
+          <li>ESP32 schematic</li>
+          <li>Bill of materials</li>
+          <li>Simulation of the flood-fill solving algorithm</li>
+        </ul>
+        <p>I also run beginner PCB design workshops in Altium, so members are ready for an intercollegiate Micromouse competition.</p>
       </div>
     </div>
+  </article>
 
-    <!-- OVERVIEW -->
-    <section id="about">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="section-number">01 · Overview</div>
-            <h2 class="section-title">Current Education & Work</h2>
-          </div>
-          <p class="section-intro">
-            A quick overview of my current academic and engineering work.
-          </p>
-        </div>
-
-        <div class="overview-grid">
-          <div class="overview-card">
-            <table class="overview-table">
-              <tr>
-                <td>Education</td>
-                <td><strong>B.S. Electrical Engineering</strong><br>University of California, Riverside · Expected 2029</td>
-              </tr>
-              <tr>
-                <td>GPA</td>
-                <td><strong>3.88 / 4.00</strong></td>
-              </tr>
-              <tr>
-                <td>Leadership</td>
-                <td><strong>Projects Chair</strong><br>IEEE UCR Branch</td>
-              </tr>
-              <tr>
-                <td>Research</td>
-                <td><strong>Undergraduate Research Assistant</strong><br>RaMS Lab · Computer Vision & Deep Learning</td>
-              </tr>
-              <tr>
-                <td>Engineering</td>
-                <td><strong>Electrical Subsystems Member</strong><br>Highlander Racing · Formula SAE</td>
-              </tr>
-            </table>
-          </div>
-
-          <div class="quick-stats">
-            <div class="stat"><strong>3.87</strong><span>GPA / 4.00</span></div>
-            <div class="stat"><strong>3×</strong><span>1st-place / finalist competition recognition</span></div>
-            <div class="stat"><strong>1</strong><span>Granted invention patent</span></div>
-            <div class="stat"><strong>5+</strong><span>Engineering disciplines explored</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="section-number">02 · Selected Work</div>
-            <h2 class="section-title">Engineering Projects & Research</h2>
-          </div>
-          <p class="section-intro">
-            Projects spanning computer vision, embedded systems, robotics,
-            controls, electronics, and mechanical design.
-          </p>
-        </div>
-
-        <div class="project-list">
-
-          <!-- Mealworm -->
-          <article class="project-card">
-            <div class="project-content">
-              <div class="project-top">
-                <div>
-                  <div class="project-index">PROJECT 01</div>
-                  <h3>Undergraduate Research Assistant · Mealworm Growth Monitoring</h3>
-                  <div class="project-role">RaMS Lab, UCR</div>
-                </div>
-                <div class="date">Oct. 2025 – Present</div>
-              </div>
-
-              <div class="project-details">
-                <div class="detail">
-                  <strong>Problem</strong>
-                  <p>Traditional growth monitoring involves significant time costs and manual work for measurement.</p>
-                </div>
-                <div class="detail">
-                  <strong>Approach</strong>
-                  <p>Engineered an end-to-end Computer Vision and Deep Learning pipeline using AISFormer for mealworm detection and width measurement in high-occlusion environments.</p>
-                </div>
-                <div class="detail">
-                  <strong>Insight</strong>
-                  <p>Built skeleton-based width measurement using distance-transform radius profiling, top-quantile filtering, and a normal-distribution z-score filter (&gt;2.5σ) for outlier pruning.</p>
-                </div>
-              </div>
-
-              <a class="project-link" href="https://github.com/anshenglu2019-design/anshenglu2019-design.github.io/tree/main/archive/cv-pipeline" target="_blank" rel="noopener">View GitHub Repository →</a>
-            </div>
-
-            <div class="gallery two">
-              <figure class="media">
-                <img src="assets/3_9.jpg" alt="Raw overhead camera capture of mealworm biomass">
-                <figcaption>Figure 1 · Raw overhead camera capture of mealworm biomass data collection.</figcaption>
-              </figure>
-              <figure class="media">
-                <img src="assets/filter_length_debug_7_28_3_9.png" alt="Machine learning inference result">
-                <figcaption>Figure 2 · Inference showing worm detection and width measurement in dense scenes.</figcaption>
-              </figure>
-            </div>
-          </article>
-
-          <!-- Highlander Racing -->
-          <article class="project-card">
-            <div class="project-content">
-              <div class="project-top">
-                <div>
-                  <div class="project-index">PROJECT 02</div>
-                  <h3>FSAE Electrical Subsystems Member · Embedded Systems & Hardware</h3>
-                  <div class="project-role">Highlander Racing, UCR</div>
-                </div>
-                <div class="date">Apr. 2026 – Present</div>
-              </div>
-
-              <div class="project-details">
-                <div class="detail">
-                  <strong>Problem</strong>
-                  <p>Bridging theoretical circuit design with physical manufacturing constraints.</p>
-                </div>
-                <div class="detail">
-                  <strong>Approach</strong>
-                  <p>Designed and routed control circuits for sensor integration using Altium Designer, focusing on trace routing and component footprint mapping.</p>
-                </div>
-                <div class="detail">
-                  <strong>Insight</strong>
-                  <p>Effective hardware design requires balancing logical circuit requirements with physical manufacturability, noise rejection, and board geometry.</p>
-                </div>
-              </div>
-            </div>
-
-            <figure class="media">
-              <img src="assets/pcb_layout.png" alt="PCB layout in Altium Designer">
-              <figcaption>Figure 3 · Initial automated control circuit layout and trace routing in Altium Designer.</figcaption>
-            </figure>
-          </article>
-
-          <!-- RHS -->
-          <article class="project-card">
-            <div class="project-content">
-              <div class="project-top">
-                <div>
-                  <div class="project-index">PROJECT 03</div>
-                  <h3>Undergraduate Research Assistant · Right Heart Simulator</h3>
-                  <div class="project-role">Biomechanics and Biomaterials Design Laboratory, UCR</div>
-                </div>
-                <div class="date">June 2026 – Aug. 2026</div>
-              </div>
-
-              <div class="project-details">
-                <div class="detail">
-                  <strong>Circuit Troubleshooting</strong>
-                  <p>Documented and systematically restructured existing physical schematics to improve circuit readability, performing hands-on diagnostics to isolate complex pressure and hydrodynamic flow fluctuations.</p>
-                </div>
-                <div class="detail">
-                  <strong>Hardware Mitigation & Soldering</strong>
-                  <p>Formulated actionable engineering recommendations to address flow instability and designed the component layout and wire routing for an Arduino Uno R3 prototyping shield to ensure robust signal integrity.</p>
-                </div>
-                <div class="detail">
-                  <strong>Mechanical E-CAD & Prototyping</strong>
-                  <p>Engineered custom SolidWorks enclosures and redesigned atrial reservoir chamber covers to improve structural integrity and fluid containment.</p>
-                </div>
-              </div>
-            </div>
-
-            <figure class="media">
-              <img src="assets/Full .jpg" alt="Right Heart Simulator experimental setup">
-              <figcaption>Figure 4 · Right Heart Simulator — experimental setup used for cardiovascular flow testing. Contributed to the development and integration of electronic and mechanical components.</figcaption>
-            </figure>
-          </article>
-
-          <!-- DLR -->
-          <article class="project-card">
-            <div class="project-content">
-              <div class="project-top">
-                <div>
-                  <div class="project-index">PROJECT 04</div>
-                  <h3>Robotics Intern · Mechatronic Systems Development</h3>
-                  <div class="project-role">German Aerospace Center (DLR), Germany</div>
-                </div>
-                <div class="date">August 2024</div>
-              </div>
-
-              <div class="project-details">
-                <div class="detail">
-                  <strong>Problem</strong>
-                  <p>Achieving stable, predictable trajectory tracking in physical robotic systems.</p>
-                </div>
-                <div class="detail">
-                  <strong>Approach</strong>
-                  <p>Integrated a ROBOTIS OpenManipulator-X arm and customized a rail system with 3D-printed structural interfaces to extend workspace.</p>
-                </div>
-                <div class="detail">
-                  <strong>Insight</strong>
-                  <p>Implemented custom control loops for physical manipulation and programmed complex trajectory tracking.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="gallery two">
-              <figure class="media">
-                <a class="video-link" href="https://youtu.be/rqDFj4NV7VE" target="_blank" rel="noopener">
-                  <img src="assets/robotic_arm_thumbnail.png" alt="Robotic arm motion control demo">
-                </a>
-                <figcaption>Video 1 · Hardware-in-the-loop motion control demo. Click to watch on YouTube.</figcaption>
-              </figure>
-              <figure class="media">
-                <img src="assets/step_response.png" alt="Closed-loop feedback step response">
-                <figcaption>Figure 5 · Closed-loop feedback performance achieving a critically damped response.</figcaption>
-              </figure>
-            </div>
-
-            <div class="project-content" style="padding-top: 10px;">
-              <h4 style="margin:0 0 12px; font-size: 1.1rem;">Cross-Functional Technical Scope</h4>
-              <div class="project-details">
-                <div class="detail">
-                  <strong>Electronics & E-CAD</strong>
-                  <p>Created and interpreted complex schematic diagrams using Altium Designer, performed THT and SMD soldering, and constructed a physical 3×3×3 LED cube.</p>
-                </div>
-                <div class="detail">
-                  <strong>Mechanics & M-CAD</strong>
-                  <p>Developed mechanical components using Creo, manufactured functional structural prototypes using 3D printing, and managed processing and assembly.</p>
-                </div>
-                <div class="detail">
-                  <strong>Embedded & GUI</strong>
-                  <p>Programmed OpenCR in C, implemented bare-metal C firmware for LED hardware, and engineered a custom Java GUI for the OpenManipulator-X.</p>
-                </div>
-              </div>
-
-              <div class="gallery two" style="margin-top:24px;">
-                <figure class="media">
-                  <a class="video-link" href="https://youtube.com/shorts/9p_X2iOrVEk" target="_blank" rel="noopener">
-                    <img src="assets/led_matrix_thumbnail.png" alt="LED matrix firmware demo">
-                  </a>
-                  <figcaption>Video 2 · LED Matrix firmware logic. Click to watch on YouTube.</figcaption>
-                </figure>
-                <div class="detail" style="align-self:stretch; display:flex; align-items:center;">
-                  <div>
-                    <strong>Control Systems Validation</strong>
-                    <p>Utilized MATLAB/Simulink to analyze dynamic performance and calculate control behavior for impedance-controlled systems to ensure operational stability.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PATENT -->
-    <section id="patent">
-      <div class="container">
-        <div class="patent-card">
-          <div class="section-number">03 · Intellectual Property</div>
-          <h3>Certified Invention Patent Holder · Patent No. 1894025</h3>
-          <div class="patent-date">June 2024 – Aug. 2025</div>
-
-          <div class="patent-grid">
-            <div class="patent-point">
-              <strong>Authority</strong>
-              <p>Granted by the Taiwan Intellectual Property Office (TIPO) as a formal Invention Patent on Aug. 11, 2025.</p>
-            </div>
-            <div class="patent-point">
-              <strong>Design</strong>
-              <p>ESP32 + MPU6050 integration for motion telemetry.</p>
-            </div>
-            <div class="patent-point">
-              <strong>Logic</strong>
-              <p>Deterministic 10ms-interval sampling loops for real-time velocity estimation and high-precision zero-crossing detection.</p>
-            </div>
-            <div class="patent-point">
-              <strong>Robustness</strong>
-              <p>State-based reset with hysteresis to reject noise during non-linear movement.</p>
-            </div>
-          </div>
-
-          <a class="patent-link" href="assets/full_patent_certificate.pdf" target="_blank" rel="noopener">View Official Patent Certificate →</a>
-        </div>
-
-         <div class="gallery three" style="margin-top:20px;">
-          <figure class="media">
-            <img src="assets/Circuit_Design.png" alt="ESP32 to MPU6050 interface schematic">
-            <figcaption>Figure 6 · System interconnect: I2C interface schematic between the ESP32 and MPU6050.</figcaption>
-          </figure>
-          <figure class="media">
-            <img src="assets/Hardware_Architecture.png" alt="Breadboard prototype">
-            <figcaption>Figure 7 · Populated physical PCB and directional signaling layout.</figcaption>
-          </figure>
-          <figure class="media">
-            <img src="assets/baton_prototype.png" alt="Physical prototype PCB assembly">
-            <figcaption>Figure 8 · Breadboard prototype showcasing ESP32 and MPU6050 signal validation.</figcaption>
-          </figure>
-        </div>
-
-        <figure class="media" style="margin:3px 0 0;">
-          <a class="video-link" href="https://youtu.be/_PxIBCmbsC0" target="_blank" rel="noopener">
-            <img src="assets/patent_demo_thumbnail.png" alt="Patent device demonstration">
-          </a>
-          <figcaption>Video 3 · Performance demonstration of the motion-sensing signaling device. Click to watch on YouTube.</figcaption>
+  <article class="project" id="mealworm">
+    <div class="wrap">
+      <header>
+        <h2>Measuring mealworms that are buried under other mealworms</h2>
+        <p class="where">Research assistant, Robotics and Medical Systems (RaMS) Lab, UC Riverside, October 2025 to present</p>
+      </header>
+      <div class="two">
+        <figure>
+          <img src="assets/web/tray-raw.webp" width="1200" height="1125" loading="lazy" alt="Overhead photo of mealworms and beetles crowded together in a tray">
+          <figcaption>Part of a tray, photographed from above.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/web/tray-detected.webp" width="1200" height="1125" loading="lazy" alt="The same photo with detected larvae filled in green and labelled with lengths in millimeters">
+          <figcaption>The same area after detection. Larvae filled in green carry a measured length in millimeters.</figcaption>
         </figure>
       </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="section-number">04 · Experience</div>
-            <h2 class="section-title">Club Experience</h2>
-          </div>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-date">Sep. 2023 – Jun. 2024</div>
-            <div>
-              <h3>Robotics Club Member · National Yunlin University of Science & Technology (NYUST)</h3>
-              <p><strong>System Development:</strong> Programmed an omnidirectional mobile robot with a three-Mecanum wheel chassis.</p>
-              <p><strong>Sensor Fusion & Control:</strong> Executed sensor fusion using Ultrasonic and Color Detection sensors for obstacle avoidance and environmental interaction via LabVIEW.</p>
-              <p><strong>Communication:</strong> Implemented basic ROS interfacing for system communication.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- AWARDS -->
-    <section id="awards">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="section-number">05 · Recognition</div>
-            <h2 class="section-title">Competitions & Awards</h2>
-          </div>
-          <p class="section-intro">
-            Competitive robotics and hardware work focused on autonomous perception,
-            manipulation, navigation, and embedded sensing.
-          </p>
-        </div>
-
-        <div class="award-grid">
-          <article class="award">
-            <h3>University Research Minigrant · Mealworm Growth Monitoring</h3>
-            <p><strong>Funding Scope:</strong> Awarded to support continued development of the amodal instance segmentation pipeline for automated larval growth tracking.</p>
-            <p><strong>Lab:</strong> RaMS Lab, UC Riverside.</p>
-            <p class="award-result">University Minigrant Recipient · Sep. 2026</p>
-          </article>
-          
-          <article class="award">
-            <h3>2024 All Ring Competition · Nation-Based</h3>
-            <p><strong>Hardware Integration:</strong> Selected as a finalist by entering and demonstrating the assembly prototype of my approved patent.</p>
-            <p><strong>Technical Showcase:</strong> Validated real-time sensor processing capability of the ESP32 and MPU-6050 IMU configuration under competitive scrutiny.</p>
-            <p class="award-result">Final Shortlisted Prize · Electrical Engineering Category · Oct. 2024</p>
-          </article>
-
-          <article class="award">
-            <h3>Industrial Robot Competition · Nation-Based</h3>
-            <p><strong>Perception & Manipulation:</strong> Integrated a specialized color sensor to scan the target object.</p>
-            <p><strong>Logic Execution:</strong> Implemented precise line-following, state-machine processing, and color-zone registration algorithms for complex warehouse/industrial automation tracks.</p>
-            <p class="award-result">1st Place Winner · Mar. 2024</p>
-          </article>
-
-          <article class="award">
-            <h3>Robotics Competition · Club / School-Based</h3>
-            <p><strong>Perception & Manipulation:</strong> Integrated a specialized color sensor to scan target objects and developed a custom 1-DOF pivoting arm mechanism for automated object acquisition.</p>
-            <p><strong>Navigation Logic:</strong> Programmed autonomous routing via LabVIEW, enabling the robot to dynamically identify object color and navigate to its corresponding color-coded drop-off zone.</p>
-            <p class="award-result">1st Place Winner · Dec. 2023</p>
-          </article>
-        </div>
-
-        <div class="gallery two" style="margin-top:20px;">
-          <figure class="media">
-            <a class="video-link" href="https://youtu.be/iRr88TgG7uw" target="_blank" rel="noopener">
-              <img src="assets/robot_sorting.png" alt="Autonomous color sorting robot run">
-            </a>
-            <figcaption>Video 4 · 1st Place Run at the Robotics Competition — autonomous robot with a 3-Mecanum wheel chassis.</figcaption>
-          </figure>
-          <figure class="media">
-            <a class="video-link" href="https://youtube.com/shorts/zHiZNP-AuCE?feature=share" target="_blank" rel="noopener">
-              <img src="assets/robot_industrial.png" alt="Autonomous industrial robot run">
-            </a>
-            <figcaption>Video 5 · 1st Place Run at the Industrial Robot Competition — path-following line tracking and state-machine logic.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- STUDIES -->
-    <section id="studies">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="section-number">06 · Technical Studies</div>
-            <h2 class="section-title">Independent Academic Studies</h2>
-          </div>
-          <p class="section-intro">
-            Self-directed work in sensor fusion, signal processing, dynamic systems,
-            vibration analysis, and mathematical modeling.
-          </p>
-        </div>
-
-        <div class="study-grid">
-          <article class="study-card">
-            <div class="study-date">October 2024</div>
-            <h3>Gravity Vector Identification</h3>
-            <p><strong>Core Competencies:</strong> Sensor Fusion, Signal Processing, Coordinate Frame Transformations</p>
-            <p>
-              Programmed to simulate a tri-axial accelerometer processing pipeline to
-              identify the gravity vector within a body-fixed reference frame accurately
-              in MATLAB. This system successfully resolved orientation metrics relative
-              to the vehicle's frame, establishing a reliable baseline for real-time
-              state estimation and calibration.
-            </p>
-            <img src="assets/MATH_data_plots.png" alt="Gravity vector data plots">
-            <p style="margin: 12px 24px 0;"><small>Figure 9 · Data plots showing gravity vector components, roll/pitch estimation, angular estimation error convergence, and translational linear acceleration parameters.</small></p>
-            <a class="report-link" href="assets/gravity_vector_report.pdf" target="_blank" rel="noopener">Read the Full Technical Report →</a>
-          </article>
-
-          <article class="study-card">
-            <div class="study-date">March 2025</div>
-            <h3>Parametric Analysis of Mechanical Resonance</h3>
-            <p><strong>Core Competencies:</strong> Dynamic System Modeling, Mass-Spring-Damper Systems, Vibration Analysis</p>
-            <p>
-              Conducted parametric sweeps of spring-constant variations within a
-              mechanical shaking mechanism to evaluate energy transfer efficiency.
-              Analyzed how structural adjustments alter system resonance frequencies
-              and mapped corresponding power dissipation trends to optimize energy throughput.
-            </p>
-            <img src="assets/PHYS_data_plots.png" alt="Mechanical resonance data plot">
-            <p style="margin: 12px 24px 0;"><small>Figure 10 · Relationship between spring constant and power consumption at a fixed frequency in a shaking device.</small></p>
-            <a class="report-link" href="assets/resonance_report.pdf" target="_blank" rel="noopener">Read the Full Technical Report →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="section-number">07 · Toolkit</div>
-            <h2 class="section-title">Technical Proficiency</h2>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Programming & Computing</h3>
-            <div class="tags">
-              <span class="tag">C / C++</span>
-              <span class="tag">Python (PyTorch / OpenCV)</span>
-              <span class="tag">MATLAB / Simulink</span>
-              <span class="tag">LabVIEW</span>
-              <span class="tag">ROS</span>
-            </div>
-          </div>
-
-          <div class="skill-card">
-            <h3>Engineering Tools</h3>
-            <div class="tags">
-              <span class="tag">Altium Designer</span>
-              <span class="tag">Creo</span>
-              <span class="tag">SolidWorks</span>
-              <span class="tag">Arduino</span>
-              <span class="tag">Visual Studio / VS Code</span>
-              <span class="tag">Tinkercad</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
+      <div class="tray-text">
         <div>
-          <h2>Let's build something.</h2>
-          <p>Electrical engineering · Robotics · Embedded systems · AI</p>
+          <p>Tracking how mealworms grow usually means measuring them by hand, which is slow. A camera has trouble because the larvae lie on top of each other.</p>
+          <p>I trained AISFormer, a model that predicts the full outline of a partly hidden object. To avoid labelling thousands of larvae by hand, I wrote a generator that builds crowded tray images and their labels from cut-out photos.</p>
         </div>
-        <div class="footer-links">
-          <a href="mailto:anshenglu2019@gmail.com">Email</a>
-          <a href="https://linkedin.com/in/an-sheng-lu-2289462b5" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="assets/An-Sheng%20Lu%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a>
-          <a href="https://github.com/anshenglu2019-design/anshenglu2019-design.github.io" target="_blank" rel="noopener">GitHub</a>
+        <div>
+          <p>The pipeline then traces a skeleton through each larva, measures its length, and drops outliers. Biomass estimates were about 90% accurate across 40 batches.</p>
+          <p>The work received a UCR Research Mini-Grant, and I’m preparing a manuscript on it. The code and data belong to the lab, but <a href="https://github.com/anshenglu2019-design/anshenglu2019-design.github.io/tree/main/archive/cv-pipeline">the write-up of the pipeline is on GitHub</a>.</p>
         </div>
       </div>
-      <div class="copyright">© An-Sheng (Anson) Lu · Electrical Engineering Undergraduate · UC Riverside</div>
     </div>
-  </footer>
+  </article>
 
-  <script>
-    const t = document.getElementById('themeToggle');
-    
-    // Runs once on page load — sets the initial theme
-    const saved = localStorage.getItem('portfolio-theme') || 'dark';
-    document.documentElement.dataset.theme = saved;
-    t.textContent = saved === 'dark' ? '☀' : '☾';
-    
-    // Runs every time the button is clicked — actually toggles the theme
-    t.addEventListener('click', () => {
-      const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = n;
-      localStorage.setItem('portfolio-theme', n);
-      t.textContent = n === 'dark' ? '☀' : '☾';
-    });
+  <article class="project" id="racing">
+    <div class="wrap">
+      <header>
+        <h2>Control PCBs for the Formula SAE team</h2>
+        <p class="where">Electrical subsystems member, Highlander Racing, UC Riverside, April 2026 to September 2026</p>
+      </header>
+      <div class="board">
+        <figure>
+          <img src="assets/web/pcb.webp" width="1618" height="1057" loading="lazy" alt="PCB layout in Altium Designer with a light sensor, trimmers, a 14-pin chip, a transistor, a diode and a relay joined by routed traces">
+          <figcaption>An early control PCB layout in Altium Designer.</figcaption>
+        </figure>
+        <div>
+          <p>I designed control PCBs in Altium Designer, from the schematic of the analog sensing stage to routing the power stage. On this board:</p>
+          <dl>
+            <dt>LDR1, VR1 and VR2</dt>
+            <dd>Light sensor and trimmers</dd>
+            <dt>U1</dt>
+            <dd>Op-amp comparator, with hysteresis so the output doesn’t chatter near the threshold</dd>
+            <dt>Q1</dt>
+            <dd>MOSFET that drives the relay</dd>
+            <dt>K1 and D1</dt>
+            <dd>The relay and its diode</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </article>
 
-    const ro = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        ro.unobserve(e.target);
-      }
-    }), { threshold: .08 });
-    document.querySelectorAll('.reveal').forEach(e => ro.observe(e));
-  </script>
+  <article class="project" id="heart">
+    <div class="wrap">
+      <header>
+        <h2>Fixing unstable flow in a Right Heart Simulator</h2>
+        <p class="where">Research assistant, Biomechanics and Biomaterials Design Laboratory, UC Riverside, May 2026 to August 2026</p>
+      </header>
+      <figure class="bench">
+        <img src="assets/web/bench.webp" srcset="assets/web/bench-sm.webp 900w, assets/web/bench.webp 1800w" sizes="(max-width: 1260px) 92vw, 1160px" width="1800" height="1350" loading="lazy" alt="The simulator on a lab bench: a clear atrial chamber on the left, tubing, and a second clear chamber with red clamps">
+        <figcaption>The simulator is a bench-top flow loop for cardiovascular testing. The atrial chamber is on the left.</figcaption>
+      </figure>
+      <div class="bench-more">
+        <div>
+          <p>The simulator’s pressure and flow were fluctuating. I redrew its circuit schematics so they were easier to read, tested the system by hand to find where the fluctuations came from, and resolved the instability.</p>
+          <p>I also planned the component layout and wiring for an Arduino Uno R3 shield, and designed enclosures in SolidWorks, including a new cover for the atrial reservoir chamber.</p>
+        </div>
+        <figure>
+          <img src="assets/web/shield.webp" width="1000" height="859" loading="lazy" alt="Red Arduino screw shield with component positions and wire routes drawn on it in black marker">
+          <figcaption>Wire routes for the shield, drawn on the board in marker.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/web/chamber-cover.webp" width="1000" height="1333" loading="lazy" alt="Blue 3D-printed cover with four legs and a round opening in the top">
+          <figcaption>The atrial reservoir chamber cover.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="project" id="arm">
+    <div class="wrap">
+      <div class="arm">
+        <div>
+          <header>
+            <h2>A robot arm on a rail at DLR</h2>
+            <p class="where">Intern, Robotics and Mechatronics Center, German Aerospace Center (DLR), Oberpfaffenhofen, Germany, August 2024</p>
+          </header>
+          <p>I mounted an OpenManipulator-X arm on a rail, using parts I 3D-printed, so it could reach a larger area. I programmed its OpenCR board in C and wrote a Java interface to control it.</p>
+        </div>
+        <figure>
+          <div class="clip"><video controls muted playsinline preload="none" width="960" height="540" poster="assets/web/arm-poster.webp" aria-label="Demo of the robot arm picking up and moving parts"><source src="assets/web/arm.mp4" type="video/mp4"></video></div>
+          <figcaption>The arm running a motion sequence. About a minute, no sound.</figcaption>
+        </figure>
+      </div>
+      <div class="arm-more">
+        <figure>
+          <img src="assets/web/step-response.webp" width="1269" height="583" loading="lazy" alt="Step response plot: the mass position rises smoothly to its target of 4 and settles without overshoot">
+          <figcaption>I modeled mass-spring-damper systems in MATLAB/Simulink and designed a critically damped controller. The mass (blue) reaches its target without overshooting.</figcaption>
+        </figure>
+        <figure>
+          <div class="clip"><video controls muted playsinline preload="none" width="540" height="540" poster="assets/web/led-poster.webp" aria-label="Demo of the LED cube changing patterns and speed"><source src="assets/web/led.mp4" type="video/mp4"></video></div>
+          <figcaption>A 3×3×3 LED cube I soldered and programmed on an Arduino Micro. It has four modes, and a potentiometer sets the speed.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="project" id="robotics">
+    <div class="wrap">
+      <header>
+        <h2>Mobile robots at the NYUST robotics club</h2>
+        <p class="where">Member, National Yunlin University of Science and Technology (NYUST), Yunlin, Taiwan, September 2023 to June 2024</p>
+      </header>
+      <p>I programmed a mobile robot with three Mecanum wheels in LabVIEW. It used ultrasonic and color sensors to avoid obstacles, with basic ROS communication. During that school year I also won two robot competitions.</p>
+      <div class="runs">
+        <figure>
+          <a href="https://youtu.be/iRr88TgG7uw"><img src="assets/web/robot-sorting.webp" width="905" height="506" loading="lazy" alt="Watch on YouTube: the sorting robot driving a taped course toward colored zones"></a>
+          <figcaption>First place, Robotics Competition, December 2023. The robot reads an object’s color and takes it to the matching zone. <a href="https://youtu.be/iRr88TgG7uw">Watch the run on YouTube</a></figcaption>
+        </figure>
+        <figure>
+          <a href="https://youtube.com/shorts/zHiZNP-AuCE"><img src="assets/web/robot-industrial.webp" width="276" height="508" loading="lazy" alt="Watch on YouTube: the line-following robot on the competition track with spectators behind it"></a>
+          <figcaption>First place, Industrial Robot Competition, March 2024. <a href="https://youtube.com/shorts/zHiZNP-AuCE">Watch the run on YouTube</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="project" id="baton">
+    <div class="wrap">
+      <header>
+        <h2>A traffic baton that shows which way it’s pointing you</h2>
+        <p class="where">Taiwan Invention Patent I894025, granted August 2025</p>
+      </header>
+      <figure class="wide-clip">
+        <div class="clip"><video controls muted playsinline preload="none" width="1280" height="276" poster="assets/web/baton-poster.webp" aria-label="Demo of the baton lighting up on one stroke and going dark on the other"><source src="assets/web/baton.mp4" type="video/mp4"></video></div>
+        <figcaption>Working prototype, filmed in the dark. 15 seconds, no sound. The picture flashes as the light switches.</figcaption>
+      </figure>
+      <div class="baton-text">
+        <div>
+          <p>An ordinary traffic baton stays lit the whole time, so it’s hard to tell which way it is waving you. Mine lights up on the stroke toward the intended direction and goes dark on the way back.</p>
+          <p>An ESP32 reads an MPU-6050 motion sensor over I2C every 10 ms, estimates the baton’s velocity, and looks for the zero crossing where the swing reverses. Hysteresis and a state-based reset keep sensor noise and uneven movement from switching the light at the wrong time.</p>
+          <p>I designed the circuit and the firmware myself, then took the idea through the patent process. <a href="assets/full_patent_certificate.pdf">Read the patent certificate (PDF)</a></p>
+        </div>
+        <figure>
+          <a href="assets/full_patent_certificate.pdf"><img src="assets/web/certificate.webp" width="700" height="990" loading="lazy" alt="Patent certificate from the Intellectual Property Office in Taiwan for Baton Device with Directional Indication, Invention No. I894025"></a>
+        </figure>
+      </div>
+      <figure class="parts-strip">
+        <img src="assets/web/baton-parts.webp" width="2087" height="642" loading="lazy" alt="The baton taken apart in a row: red LED light tube, circuit board with ESP32 and MPU-6050, battery, and handle">
+        <figcaption>The baton taken apart. The board sits between the light tube and the battery.</figcaption>
+      </figure>
+      <div class="baton-build">
+        <figure>
+          <img src="assets/web/breadboard.webp" width="1400" height="822" loading="lazy" alt="Breadboard with an ESP32, an MPU-6050 and a red LED, powered over USB">
+          <figcaption>The breadboard version I used to check the sensor signal.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/web/wiring.webp" width="744" height="709" loading="lazy" alt="Wiring diagram: power, ground, SCL and SDA lines between the ESP32 and the MPU-6050">
+          <figcaption>I2C wiring between the ESP32 and the MPU-6050.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <section class="more" id="awards">
+    <div class="wrap">
+      <h2>Awards</h2>
+      <ul class="awards">
+        <li><time datetime="2026-10">October 2026</time><div><h3>Tau Beta Pi Engineering Honor Society</h3><p>Membership invitation, California Alpha Beta Chapter.</p></div></li>
+        <li><time datetime="2026-09">September 2026</time><div><h3>UCR Research Mini-Grant</h3><p>Funds my mealworm measurement work in the RaMS Lab.</p></div></li>
+        <li><time datetime="2024-10">October 2024</time><div><h3>All Ring Competition, Final Shortlisted Prize</h3><p>Electrical engineering category, national, Tainan, Taiwan. I entered and demonstrated the traffic baton prototype.</p></div></li>
+        <li><time datetime="2024-03">March 2024</time><div><h3>Industrial Robot Competition, first place</h3><p>National, Kaohsiung, Taiwan. Line following, color zones and a state machine on a warehouse-style track.</p></div></li>
+        <li><time datetime="2023-12">December 2023</time><div><h3>Robotics Competition, first place</h3><p>Club and school level, Yunlin, Taiwan. I built a one-joint pivoting arm to pick up objects and programmed the route in LabVIEW.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="more" id="studies">
+    <div class="wrap">
+      <h2>Two independent studies</h2>
+      <article class="study">
+        <div>
+          <h3>Finding gravity in a moving accelerometer</h3>
+          <p>An accelerometer feels gravity and motion mixed together. For the baton, I needed to separate them. I simulated a three-axis accelerometer in MATLAB and estimated the gravity vector as the object moved. The angle errors were smaller than when tilt is read straight from the sensor.</p>
+          <p>October 2024. <a href="assets/gravity_vector_report.pdf">Read the gravity report (PDF)</a></p>
+        </div>
+        <figure><img src="assets/web/gravity-plots.webp" width="1227" height="1078" loading="lazy" alt="Eight plots comparing roll, pitch, gravity and acceleration estimates from the proposed method and from raw sensor readings over 10 seconds"></figure>
+      </article>
+      <article class="study">
+        <div>
+          <h3>How spring stiffness changes a shaker’s power use</h3>
+          <p>I changed the length of the steel rod in a shaking device, which changes its spring constant, and measured the power it used. Power falls sharply near resonance. The fitted curve puts the minimum at 0.0052 W.</p>
+          <p>March 2025. <a href="assets/resonance_report.pdf">Read the resonance report (PDF)</a></p>
+        </div>
+        <figure><img src="assets/web/resonance-plot.webp" width="774" height="621" loading="lazy" alt="Power consumption against spring constant, with four measured points on the fitted curve and an inset showing the minimum near 0.048 newtons per meter"></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="more" id="background">
+    <div class="wrap">
+      <h2>Background</h2>
+      <dl class="facts">
+        <div><dt>Degree</dt><dd>B.S. Electrical Engineering, University of California, Riverside, expected June 2029. GPA 3.90. Dean’s Honors List and UCR Achievement Scholarship.</dd></div>
+        <div><dt>Coursework</dt><dd>Data structures and algorithms in C++, logic design, physics, multivariable calculus, ordinary differential equations</dd></div>
+        <div><dt>Programming</dt><dd>C and C++, Python with PyTorch and OpenCV, MATLAB/Simulink, LabVIEW, basic ROS</dd></div>
+        <div><dt>Hardware</dt><dd>Altium Designer, ESP32, Arduino, I2C, ADCs, motion sensors, through-hole and surface-mount soldering</dd></div>
+        <div><dt>Mechanical</dt><dd>SolidWorks, Creo, 3D printing</dd></div>
+        <div><dt>Languages</dt><dd>Mandarin (native), English (fluent)</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Email is the best way to reach me about a Summer 2027 internship.</p>
+    <div class="links">
+      <a href="mailto:anshenglu2019@gmail.com">anshenglu2019@gmail.com</a>
+      <a href="assets/An-Sheng%20Lu%20-%20Resume.pdf">Resume (PDF)</a>
+      <a href="https://linkedin.com/in/an-sheng-lu-2289462b5">LinkedIn</a>
+      <a href="https://github.com/anshenglu2019-design">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Show a plain play button at rest so the player controls don't cover the picture.
+Array.prototype.forEach.call(document.querySelectorAll('.clip'), function (clip) {
+  var video = clip.querySelector('video');
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Play video';
+  button.setAttribute('aria-label', 'Play video: ' + video.getAttribute('aria-label'));
+  video.controls = false;
+  button.addEventListener('click', function () {
+    video.controls = true;
+    button.remove();
+    video.focus();
+    video.play();
+  });
+  clip.appendChild(button);
+});
+
+(function () {
+  var circuit = document.getElementById('circuit');
+  var pins = Array.prototype.slice.call(circuit.querySelectorAll('.part a'));
+  var img = circuit.querySelector('.scope img');
+  var cap = circuit.querySelector('.scope figcaption');
+  var path = circuit.querySelector('.wire path');
+  var dot = circuit.querySelector('.wire circle');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = window.matchMedia('(min-width: 961px)');
+  var current = circuit.querySelector('[aria-current]');
+
+  // Route the wire from the end of the pin to the left edge of the photo.
+  function route(animate, ms) {
+    if (!wide.matches) return;
+    var box = circuit.getBoundingClientRect();
+    var pin = current.querySelector('.lead').getBoundingClientRect();
+    var pic = img.getBoundingClientRect();
+    var x0 = pin.right - box.left, y0 = pin.top + pin.height / 2 - box.top;
+    var x1 = pic.left - box.left, y1 = pic.top + pic.height / 2 - box.top;
+    var mid = Math.round((x0 + x1) / 2);
+    path.setAttribute('d', 'M' + x0 + ' ' + y0 + 'H' + mid + 'V' + y1 + 'H' + x1);
+    dot.setAttribute('cx', x1);
+    dot.setAttribute('cy', y1);
+    if (animate && !calm.matches && path.animate) {
+      var n = path.getTotalLength();
+      path.animate(
+        [{ strokeDasharray: n + ' ' + n, strokeDashoffset: n }, { strokeDasharray: n + ' ' + n, strokeDashoffset: 0 }],
+        { duration: ms, easing: 'ease-out' });
+    }
+  }
+
+  function select(pin) {
+    if (pin === current) return;
+    current.removeAttribute('aria-current');
+    pin.setAttribute('aria-current', 'true');
+    current = pin;
+    img.removeAttribute('srcset');
+    img.src = 'assets/web/' + pin.dataset.img + '.webp';
+    img.alt = pin.dataset.alt;
+    img.style.objectPosition = pin.dataset.pos || '';
+    cap.textContent = pin.dataset.cap;
+    route(true, 220);
+  }
+
+  // Hover and keyboard focus preview a project; a click or tap goes to it.
+  pins.forEach(function (pin) {
+    pin.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && wide.matches) select(pin); });
+    pin.addEventListener('focus', function () { if (wide.matches) select(pin); });
+  });
+
+  // Fetch the other previews once the page has loaded, on wide screens only.
+  window.addEventListener('load', function () {
+    if (wide.matches) pins.forEach(function (p) { new Image().src = 'assets/web/' + p.dataset.img + '.webp'; });
+  });
+
+  window.addEventListener('resize', function () { route(false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { route(true, 900); });
+  else route(true, 900);
+})();
+</script>
 </body>
 </html>
